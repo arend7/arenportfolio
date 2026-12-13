@@ -1091,6 +1091,233 @@ section {
   #footer {
     position: static;
     width: auto;
-    padding-right: 20px 15px;
+    padding: 15px;
+  }
+}
+
+
+/*--------------------------------------------------------------
+# Responsive alignment fixes
+--------------------------------------------------------------*/
+html,
+body {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: clip;
+}
+
+@supports not (overflow-x: clip) {
+  body { overflow-x: hidden; }
+}
+
+#main,
+#hero,
+#main .container,
+#main .container-fluid,
+#main .row,
+#main [class*="col-"] {
+  min-width: 0;
+}
+
+#main img,
+#main iframe,
+#main video {
+  max-width: 100%;
+}
+
+.video-container {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+}
+
+.video-container iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+@media (max-width: 767.98px) {
+  #hero {
+    width: 100%;
+    height: 100vh;
+    height: 100svh;
+    min-height: 520px;
+    padding: 0;
+    box-sizing: border-box;
+    background-position: center;
+    background-size: cover;
+  }
+
+  #hero .hero-container {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    padding: 0 22px;
+    text-align: center;
+  }
+
+  #hero h1 {
+    font-size: clamp(28px, 8vw, 36px);
+    line-height: 1.18;
+    overflow-wrap: anywhere;
+  }
+
+  #hero p {
+    max-width: 100%;
+    font-size: clamp(17px, 4.8vw, 20px);
+    line-height: 1.5;
+    margin: 0 auto 22px;
+    overflow-wrap: anywhere;
+  }
+
+  #hero p span {
+    display: inline;
+    overflow-wrap: anywhere;
+  }
+
+  #main section {
+    padding-top: 44px;
+    padding-bottom: 44px;
+  }
+
+  #main .container,
+  #main .container-fluid {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+
+  .section-title h2 {
+    font-size: clamp(25px, 7vw, 30px);
+    line-height: 1.2;
+  }
+
+  .resume .resume-title {
+    font-size: 22px;
+    line-height: 1.3;
+  }
+
+  .resume .resume-item h4,
+  .resume .resume-item p,
+  .resume .resume-item li {
+    overflow-wrap: anywhere;
+  }
+
+  #portfolio #portfolio-flters {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 4px;
+    max-width: 100%;
+    padding: 8px;
+    border-radius: 18px;
+  }
+
+  #portfolio #portfolio-flters li {
+    margin: 0;
+    padding: 9px 10px;
+    line-height: 1.25;
+    font-size: 12px;
+    white-space: normal;
+    text-align: center;
+  }
+
+  #portfolio .portfolio-container {
+    margin-left: -8px;
+    margin-right: -8px;
+  }
+
+  #portfolio .portfolio-item {
+    padding-left: 8px;
+    padding-right: 8px;
+  }
+
+  #contact {
+    padding-bottom: 70px;
+  }
+
+  #contact .info,
+  #contact form {
+    width: 100%;
+    max-width: 100%;
+    padding: 20px !important;
+    box-sizing: border-box;
+  }
+
+  #contact .info h4 {
+    font-size: 18px;
+  }
+
+  #contact .info p {
+    overflow-wrap: anywhere;
+  }
+}
+
+
+@media (max-width: 767.98px) {
+  #main .container,
+  #main .container-fluid,
+  #main .row,
+  #main [class*="col-"] {
+    min-width: 0;
+  }
+
+  #main [class*="col-"] {
+    max-width: 100%;
+  }
+
+  #main .resume .resume-item h4,
+  #main .resume .resume-item h5,
+  #main .resume .resume-item p,
+  #main .resume .resume-item li,
+  #main .about p,
+  #main .about li {
+    overflow-wrap: anywhere;
+    word-break: normal;
+  }
+
+  #portfolio .portfolio-item {
+    min-width: 0;
+  }
+}
+
+@media (max-width: 360px) {
+  #hero .hero-container {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+
+  #portfolio #portfolio-flters li {
+    padding: 8px;
+    font-size: 11px;
+  }
+}
+
+@media (max-width: 767.98px) {
+  #contact .form-control,
+  #contact button[type="submit"] {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+  }
+
+  #portfolio .portfolio-wrap img {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+  }
+}
+
+/* Mobile: justified text creates huge word gaps on narrow screens */
+@media (max-width: 767.98px) {
+  #main p,
+  #main li {
+    text-align: left !important;
+    overflow-wrap: anywhere;
   }
 }
